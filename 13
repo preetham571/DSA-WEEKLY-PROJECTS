@@ -1,0 +1,19 @@
+import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public long countBadPairs(int[] nums) {
+        long n = nums.length;
+        long totalPairs = n * (n - 1) / 2;
+        long goodPairs = 0;
+
+        Map<Integer, Long> freq = new HashMap<>();
+        for (int j = 0; j < nums.length; j++) {
+            int diff = nums[j] - j;
+            goodPairs += freq.getOrDefault(diff, 0L);
+            freq.put(diff, freq.getOrDefault(diff, 0L) + 1L);
+        }
+
+        return totalPairs - goodPairs;
+    }
+}
